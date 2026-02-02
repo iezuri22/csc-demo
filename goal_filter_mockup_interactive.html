@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Goal - Mockup with Category Filter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            color: #333;
+            background: #f5f5f5;
+            padding: 40px;
+        }
+        
+        .container {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .mockup-section {
+            text-align: center;
+        }
+        
+        .mockup-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding: 8px 20px;
+            border-radius: 4px;
+        }
+        
+        .current-label {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .proposed-label {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .modal {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            width: 520px;
+            text-align: left;
+        }
+        
+        .modal-header {
+            background: #f8f8f8;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group.small {
+            flex: 0.7;
+        }
+        
+        .form-group.wide {
+            flex: 1.5;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+            background: white;
+        }
+        
+        select.form-control {
+            cursor: pointer;
+        }
+        
+        .form-control.highlight {
+            border: 2px solid #dc2626;
+        }
+        
+        .form-control.new-field {
+            border: 2px solid #059669;
+            background-color: #f0fdf4;
+        }
+        
+        .new-badge {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 70px;
+        }
+        
+        .date-field {
+            position: relative;
+        }
+        
+        .date-field .form-control {
+            padding-right: 35px;
+        }
+        
+        .date-field .calendar-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            pointer-events: none;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            text-align: right;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 8px 25px;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .btn-primary {
+            background: #5bc0de;
+            color: white;
+        }
+        
+        .btn-info {
+            background: #5bc0de;
+            color: white;
+        }
+        
+        .goal-count {
+            font-size: 11px;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .goal-count.reduced {
+            color: #059669;
+            font-weight: 600;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1E2761;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        
+        .arrow-annotation {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #059669;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        
+        .instructions {
+            max-width: 600px;
+            margin: 40px auto 0;
+            background: #e0f2fe;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .instructions h3 {
+            color: #0369a1;
+            margin-bottom: 10px;
+        }
+        
+        .instructions p {
+            color: #0c4a6e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Goal Category Filter - Interactive Mockup</h1>
+    <p class="subtitle">Try selecting a category to see how the goals filter!</p>
+    
+    <div class="container">
+        <!-- CURRENT VERSION -->
+        <div class="mockup-section">
+            <div class="mockup-label current-label">CURRENT</div>
+            <div class="modal">
+                <div class="modal-header">Client Goal</div>
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Consent</label>
+                            <select class="form-control">
+                                <option>Private</option>
+                                <option>Public</option>
+                            </select>
+                        </div>
+                        <div class="form-group wide">
+                            <label>Staff</label>
+                            <select class="form-control">
+                                <option>CSC_DCassell</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group small">
+                            <label>Challenge</label>
+                            <select class="form-control">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="form-group wide">
+                            <label>Goal</label>
+                            <select class="form-control highlight" id="allGoalsDropdown">
+                                <option value="">-- Select Goal --</option>
+                            </select>
+                            <div class="goal-count" id="allGoalsCount">54 goals in one list</div>
+                        </div>
+                        <div class="form-group small">
+                            <label>Date</label>
+                            <div class="date-field">
+                                <input type="text" class="form-control" value="2/1/2026">
+                                <span class="calendar-icon">📅</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Comments</label>
+                            <textarea class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-info">Save</button>
+                    <button class="btn btn-primary">Close</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROPOSED VERSION -->
+        <div class="mockup-section">
+            <div class="mockup-label proposed-label">PROPOSED</div>
+            <div class="modal proposed-modal">
+                <div class="modal-header">Client Goal</div>
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Consent</label>
+                            <select class="form-control">
+                                <option>Private</option>
+                                <option>Public</option>
+                            </select>
+                        </div>
+                        <div class="form-group wide">
+                            <label>Staff</label>
+                            <select class="form-control">
+                                <option>CSC_DCassell</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group small">
+                            <label>Challenge</label>
+                            <select class="form-control">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Goal Category <span class="new-badge">NEW</span></label>
+                            <select class="form-control new-field" id="categoryDropdown">
+                                <option value="">-- All Categories --</option>
+                                <option value="housing">Housing (10 goals)</option>
+                                <option value="employment">Employment (9 goals)</option>
+                                <option value="career">Career Skills & Training (6 goals)</option>
+                                <option value="education">Education (3 goals)</option>
+                                <option value="financial">Financial Well-Being (3 goals)</option>
+                                <option value="food">Food (3 goals)</option>
+                                <option value="health">Health & Mental Health (4 goals)</option>
+                                <option value="substance">Substance Abuse (4 goals)</option>
+                                <option value="parenting">Parenting Skills (3 goals)</option>
+                                <option value="support">Support System (3 goals)</option>
+                                <option value="general">General/Default (4 goals)</option>
+                            </select>
+                        </div>
+                        <div class="form-group small">
+                            <label>Date</label>
+                            <div class="date-field">
+                                <input type="text" class="form-control" value="2/1/2026">
+                                <span class="calendar-icon">📅</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Goal</label>
+                            <select class="form-control" id="filteredGoalDropdown">
+                                <option value="">-- Select Category First --</option>
+                            </select>
+                            <div class="goal-count reduced" id="filteredGoalCount">Select a category to filter goals</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Comments</label>
+                            <textarea class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-info">Save</button>
+                    <button class="btn btn-primary">Close</button>
+                </div>
+            </div>
+            <div class="arrow-annotation">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3L10 17M10 3L5 8M10 3L15 8" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Select category first, then see filtered goals
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h3>👆 Try It Out!</h3>
+        <p>Select a Goal Category on the right side to see how the Goal dropdown filters to show only relevant options.</p>
+    </div>
+
+    <script>
+        // All goals organized by category
+        const goalsByCategory = {
+            housing: [
+                "30/60/90/120 days - maintain housing as result of Rental Assistance",
+                "Housing - Maintain good, safe, adequate housing",
+                "Housing - Obtain adequate housing",
+                "Housing - Obtain stable, moderate housing",
+                "Obtain Emergency Rental Assistance",
+                "Purchase Home",
+                "Secure Unsubsidized Permanent Housing",
+                "Housing - Obtain temporary housing",
+                "Housing - Prevent eviction",
+                "Housing - Reduce housing cost burden"
+            ],
+            employment: [
+                "Employment - Maintain adequate full-time job",
+                "Employment - Obtain full time employment",
+                "Employment - Obtain temporary/part time work",
+                "Obtain employment",
+                "Obtain a Promotion",
+                "Increase Wage/Salary",
+                "Increase Work Hours",
+                "Decrease Work Hours",
+                "Change Working Shift"
+            ],
+            career: [
+                "Career Skills/Barrier - Obtain/Maintain positive work history",
+                "Career Skills/Barrier - Obtain limited work history",
+                "Complete Entrepreneurship Training",
+                "Complete Job Readiness Training",
+                "Enroll in Vocational Training",
+                "Enroll in WIA Training/Placement Program"
+            ],
+            education: [
+                "Education - Obtain educational program",
+                "Education - Obtain GED or high school diploma",
+                "Education - Obtain Post high school education"
+            ],
+            financial: [
+                "Financial Well-Being - Maintain sufficient income",
+                "Financial Well-Being - Obtain adequate income",
+                "Financial Well-Being - Obtain inadequate income"
+            ],
+            food: [
+                "Food - Obtain any food household desires",
+                "Food - Obtain basic food needs without help",
+                "Food - Obtain SNAP benefits"
+            ],
+            health: [
+                "Obtain Health Coverage",
+                "Mental Health - Identify mental health needs",
+                "Mental Health - Maintain mental health needs",
+                "Mental Health - Obtain mental health services"
+            ],
+            substance: [
+                "Substance Abuse - Maintain substance abuse free",
+                "Substance Abuse - Maintain substance abuse service",
+                "Substance Abuse - Obtain substance abuse service",
+                "Substance Abuse - Identify substance abuse needs"
+            ],
+            parenting: [
+                "Parenting Skills - Maintain knowledgeable parenting",
+                "Parenting Skills - Obtain adequate parenting skills",
+                "Parenting Skills - Obtain child development concepts"
+            ],
+            support: [
+                "Support System - Maintain abundant personal support",
+                "Support System - Obtain limited personal support",
+                "Support System - Obtain several personal support"
+            ],
+            general: [
+                "Employment",
+                "Benefits",
+                "Stabilization",
+                "Housing"
+            ]
+        };
+
+        // Get all goals as flat array
+        function getAllGoals() {
+            let allGoals = [];
+            for (let category in goalsByCategory) {
+                allGoals = allGoals.concat(goalsByCategory[category]);
+            }
+            return allGoals.sort();
+        }
+
+        // Populate the "current" dropdown with all goals
+        function populateAllGoals() {
+            const dropdown = document.getElementById('allGoalsDropdown');
+            const allGoals = getAllGoals();
+            
+            allGoals.forEach(goal => {
+                const option = document.createElement('option');
+                option.value = goal;
+                option.textContent = goal;
+                dropdown.appendChild(option);
+            });
+            
+            document.getElementById('allGoalsCount').textContent = `${allGoals.length} goals in one list`;
+        }
+
+        // Handle category selection
+        function handleCategoryChange() {
+            const categoryDropdown = document.getElementById('categoryDropdown');
+            const goalDropdown = document.getElementById('filteredGoalDropdown');
+            const countDisplay = document.getElementById('filteredGoalCount');
+            
+            const selectedCategory = categoryDropdown.value;
+            
+            // Clear existing options
+            goalDropdown.innerHTML = '';
+            
+            if (selectedCategory === '') {
+                // Show all goals if no category selected
+                const allGoals = getAllGoals();
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Select Goal --';
+                goalDropdown.appendChild(defaultOption);
+                
+                allGoals.forEach(goal => {
+                    const option = document.createElement('option');
+                    option.value = goal;
+                    option.textContent = goal;
+                    goalDropdown.appendChild(option);
+                });
+                
+                countDisplay.textContent = `${allGoals.length} goals (no filter applied)`;
+                countDisplay.className = 'goal-count';
+            } else {
+                // Show filtered goals
+                const goals = goalsByCategory[selectedCategory];
+                
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Select Goal --';
+                goalDropdown.appendChild(defaultOption);
+                
+                goals.forEach(goal => {
+                    const option = document.createElement('option');
+                    option.value = goal;
+                    option.textContent = goal;
+                    goalDropdown.appendChild(option);
+                });
+                
+                countDisplay.textContent = `Filtered to ${goals.length} relevant goals ✓`;
+                countDisplay.className = 'goal-count reduced';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateAllGoals();
+            
+            document.getElementById('categoryDropdown').addEventListener('change', handleCategoryChange);
+            
+            // Initialize with empty state
+            handleCategoryChange();
+        });
+    </script>
+</body>
+</html>
