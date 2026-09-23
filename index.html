@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client Goal - Interactive Mockup</title>
+    <title>Client Goal - Mockup with Category Filter</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-size: 14px;
@@ -18,19 +18,18 @@
             background: #f5f5f5;
             padding: 40px;
         }
-
+        
         .container {
             display: flex;
             gap: 60px;
             justify-content: center;
             flex-wrap: wrap;
-            align-items: flex-start;
         }
-
+        
         .mockup-section {
             text-align: center;
         }
-
+        
         .mockup-label {
             font-size: 16px;
             font-weight: 600;
@@ -38,17 +37,17 @@
             padding: 8px 20px;
             border-radius: 4px;
         }
-
+        
         .current-label {
             background: #fee2e2;
             color: #dc2626;
         }
-
+        
         .proposed-label {
             background: #d1fae5;
             color: #059669;
         }
-
+        
         .modal {
             background: white;
             border: 1px solid #ccc;
@@ -57,7 +56,7 @@
             width: 520px;
             text-align: left;
         }
-
+        
         .modal-header {
             background: #f8f8f8;
             padding: 12px 15px;
@@ -65,36 +64,36 @@
             font-weight: 600;
             font-size: 15px;
         }
-
+        
         .modal-body {
             padding: 20px;
         }
-
+        
         .form-row {
             display: flex;
             gap: 15px;
             margin-bottom: 15px;
         }
-
+        
         .form-group {
             flex: 1;
         }
-
+        
         .form-group.small {
             flex: 0.7;
         }
-
+        
         .form-group.wide {
             flex: 1.5;
         }
-
+        
         .form-group label {
             display: block;
             font-size: 12px;
             color: #666;
             margin-bottom: 5px;
         }
-
+        
         .form-control {
             width: 100%;
             padding: 8px 10px;
@@ -103,26 +102,20 @@
             font-size: 13px;
             background: white;
         }
-
+        
         select.form-control {
             cursor: pointer;
         }
-
+        
         .form-control.highlight {
             border: 2px solid #dc2626;
         }
-
+        
         .form-control.new-field {
             border: 2px solid #059669;
             background-color: #f0fdf4;
         }
-
-        .form-control:disabled {
-            background: #f1f1f1;
-            color: #999;
-            cursor: not-allowed;
-        }
-
+        
         .new-badge {
             display: inline-block;
             background: #059669;
@@ -133,20 +126,20 @@
             margin-left: 5px;
             vertical-align: middle;
         }
-
+        
         textarea.form-control {
             resize: vertical;
             min-height: 70px;
         }
-
+        
         .date-field {
             position: relative;
         }
-
+        
         .date-field .form-control {
             padding-right: 35px;
         }
-
+        
         .date-field .calendar-icon {
             position: absolute;
             right: 10px;
@@ -155,13 +148,13 @@
             color: #999;
             pointer-events: none;
         }
-
+        
         .modal-footer {
             padding: 15px 20px;
             text-align: right;
             border-top: 1px solid #eee;
         }
-
+        
         .btn {
             padding: 8px 25px;
             border: none;
@@ -170,63 +163,42 @@
             cursor: pointer;
             margin-left: 10px;
         }
-
+        
         .btn-primary {
             background: #5bc0de;
             color: white;
         }
-
+        
         .btn-info {
             background: #5bc0de;
             color: white;
         }
-
-        .btn-add {
-            background: #059669;
-            color: white;
-            padding: 8px 16px;
-            font-size: 13px;
-            margin-left: 0;
-            white-space: nowrap;
-        }
-
-        .btn-add:disabled {
-            background: #c7c7c7;
-            cursor: not-allowed;
-        }
-
+        
         .goal-count {
             font-size: 11px;
             color: #666;
             margin-top: 3px;
         }
-
+        
         .goal-count.reduced {
             color: #059669;
             font-weight: 600;
         }
-
+        
         h1 {
             text-align: center;
             color: #1E2761;
             margin-bottom: 10px;
             font-size: 24px;
         }
-
+        
         .subtitle {
             text-align: center;
             color: #666;
-            margin-bottom: 8px;
+            margin-bottom: 40px;
             font-size: 14px;
         }
-
-        .meeting-stamp {
-            text-align: center;
-            color: #888;
-            margin-bottom: 35px;
-            font-size: 12px;
-        }
-
+        
         .arrow-annotation {
             display: flex;
             align-items: center;
@@ -237,210 +209,31 @@
             margin-top: 10px;
             justify-content: center;
         }
-
+        
         .instructions {
-            max-width: 900px;
+            max-width: 600px;
             margin: 40px auto 0;
             background: #e0f2fe;
             border: 1px solid #0ea5e9;
             border-radius: 8px;
-            padding: 20px 25px;
-            text-align: left;
+            padding: 20px;
+            text-align: center;
         }
-
+        
         .instructions h3 {
             color: #0369a1;
             margin-bottom: 10px;
-            text-align: center;
         }
-
+        
         .instructions p {
             color: #0c4a6e;
-            text-align: center;
-        }
-
-        /* --- 8/26 decisions: flat goal list per category --- */
-        .flat-list-note {
-            background: #f0fdf4;
-            border: 1px solid #a7f3d0;
-            border-left: 3px solid #059669;
-            border-radius: 3px;
-            padding: 8px 10px;
-            font-size: 11px;
-            color: #065f46;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .goal-picker {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .goal-picker .form-group {
-            flex: 1;
-        }
-
-        .goal-picker .btn-add {
-            margin-top: 0;
-        }
-
-        .goal-list {
-            border: 2px solid #059669;
-            background: #f0fdf4;
-            border-radius: 3px;
-            padding: 8px;
-            margin-top: 8px;
-            min-height: 44px;
-        }
-
-        .goal-list .empty {
-            font-size: 11px;
-            color: #6b7280;
-            font-style: italic;
-            padding: 4px 2px;
-        }
-
-        .goal-chip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: white;
-            border: 1px solid #a7f3d0;
-            border-radius: 3px;
-            padding: 6px 8px;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .goal-chip:last-child {
-            margin-bottom: 0;
-        }
-
-        .goal-chip .remove {
-            border: none;
-            background: none;
-            color: #dc2626;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1;
-            padding: 0 2px;
-        }
-
-        /* --- 8/26 decisions: category-level interventions --- */
-        .intervention-box {
-            border: 2px solid #059669;
-            background: #f0fdf4;
-            border-radius: 3px;
-            padding: 8px 10px;
-            max-height: 130px;
-            overflow-y: auto;
-        }
-
-        .intervention-box.locked {
-            border: 1px solid #ccc;
-            background: #f1f1f1;
-        }
-
-        .intervention-box label {
-            display: flex;
-            align-items: flex-start;
-            gap: 7px;
-            font-size: 12px;
-            color: #333;
-            margin-bottom: 6px;
-            cursor: pointer;
-            line-height: 1.4;
-        }
-
-        .intervention-box label:last-child {
-            margin-bottom: 0;
-        }
-
-        .intervention-box .empty {
-            font-size: 11px;
-            color: #6b7280;
-            font-style: italic;
-        }
-
-        .field-hint {
-            font-size: 11px;
-            color: #666;
-            margin-top: 3px;
-        }
-
-        .placeholder-flag {
-            display: inline-block;
-            background: #fef3c7;
-            color: #92400e;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 3px;
-            margin-left: 5px;
-            vertical-align: middle;
-        }
-
-        .absent-note {
-            background: #fef2f2;
-            border: 1px dashed #fca5a5;
-            border-radius: 3px;
-            padding: 10px;
-            font-size: 11px;
-            color: #991b1b;
-            line-height: 1.5;
-        }
-
-        .changelog {
-            max-width: 900px;
-            margin: 30px auto 0;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 22px 28px;
-        }
-
-        .changelog h3 {
-            color: #1E2761;
-            font-size: 16px;
-            margin-bottom: 14px;
-        }
-
-        .changelog ul {
-            margin: 0 0 6px 18px;
-        }
-
-        .changelog li {
-            font-size: 13px;
-            color: #374151;
-            margin-bottom: 8px;
-            line-height: 1.5;
-        }
-
-        .changelog .out-of-scope {
-            margin-top: 18px;
-            padding-top: 16px;
-            border-top: 1px solid #eee;
-        }
-
-        .changelog .confirm-note {
-            margin-top: 18px;
-            padding: 12px 14px;
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 4px;
-            font-size: 12px;
-            color: #92400e;
-            line-height: 1.6;
         }
     </style>
 </head>
 <body>
-    <h1>Client Goal - Interactive Mockup</h1>
-    <p class="subtitle">Category filter, flat goal list, category-level interventions and achievement.</p>
-    <p class="meeting-stamp">Updated per ECM - Community Service Centers working session, 8/26/2026</p>
-
+    <h1>Goal Category Filter - Interactive Mockup</h1>
+    <p class="subtitle">Try selecting a category to see how the goals filter!</p>
+    
     <div class="container">
         <!-- CURRENT VERSION -->
         <div class="mockup-section">
@@ -463,7 +256,7 @@
                             </select>
                         </div>
                     </div>
-
+                    
                     <div class="form-row">
                         <div class="form-group small">
                             <label>Challenge</label>
@@ -482,25 +275,15 @@
                             <label>Date</label>
                             <div class="date-field">
                                 <input type="text" class="form-control" value="2/1/2026">
-                                <span class="calendar-icon">&#128197;</span>
+                                <span class="calendar-icon">📅</span>
                             </div>
                         </div>
                     </div>
-
+                    
                     <div class="form-row">
                         <div class="form-group">
                             <label>Comments</label>
                             <textarea class="form-control"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <div class="absent-note">
-                                One goal per record, no category. Interventions and achievement
-                                are not captured on the goal today &mdash; progress lives only in
-                                free-text case notes.
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -510,7 +293,7 @@
                 </div>
             </div>
         </div>
-
+        
         <!-- PROPOSED VERSION -->
         <div class="mockup-section">
             <div class="mockup-label proposed-label">PROPOSED</div>
@@ -532,7 +315,7 @@
                             </select>
                         </div>
                     </div>
-
+                    
                     <div class="form-row">
                         <div class="form-group small">
                             <label>Challenge</label>
@@ -543,14 +326,14 @@
                         <div class="form-group">
                             <label>Goal Category <span class="new-badge">NEW</span></label>
                             <select class="form-control new-field" id="categoryDropdown">
-                                <option value="">-- Select Category --</option>
+                                <option value="">-- All Categories --</option>
                                 <option value="housing">Housing (10 goals)</option>
                                 <option value="employment">Employment (9 goals)</option>
-                                <option value="career">Career Skills &amp; Training (6 goals)</option>
+                                <option value="career">Career Skills & Training (6 goals)</option>
                                 <option value="education">Education (3 goals)</option>
                                 <option value="financial">Financial Well-Being (3 goals)</option>
                                 <option value="food">Food (3 goals)</option>
-                                <option value="health">Health &amp; Mental Health (4 goals)</option>
+                                <option value="health">Health & Mental Health (4 goals)</option>
                                 <option value="substance">Substance Abuse (4 goals)</option>
                                 <option value="parenting">Parenting Skills (3 goals)</option>
                                 <option value="support">Support System (3 goals)</option>
@@ -561,67 +344,21 @@
                             <label>Date</label>
                             <div class="date-field">
                                 <input type="text" class="form-control" value="2/1/2026">
-                                <span class="calendar-icon">&#128197;</span>
+                                <span class="calendar-icon">📅</span>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flat-list-note">
-                        <strong>8/26 decision:</strong> goals are a single flat list per category.
-                        No primary goal with sub-goals &mdash; add as many goals from the category
-                        as apply, each one equal.
-                    </div>
-
+                    
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Goals in this Category <span class="new-badge">NEW</span></label>
-                            <div class="goal-picker">
-                                <div class="form-group">
-                                    <select class="form-control" id="filteredGoalDropdown">
-                                        <option value="">-- Select Category First --</option>
-                                    </select>
-                                </div>
-                                <button class="btn btn-add" id="addGoalBtn" disabled>+ Add</button>
-                            </div>
-                            <div class="goal-count reduced" id="filteredGoalCount">Select a category to filter goals</div>
-                            <div class="goal-list" id="selectedGoals">
-                                <div class="empty">No goals added yet.</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>
-                                Interventions <span class="new-badge">NEW</span>
-                                <span class="placeholder-flag">SAMPLE LIST</span>
-                            </label>
-                            <div class="intervention-box locked" id="interventionBox">
-                                <div class="empty">Select a category to see its interventions.</div>
-                            </div>
-                            <div class="field-hint">Set at the category level &mdash; applies to every goal in this category.</div>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>
-                                Achievement <span class="new-badge">NEW</span>
-                                <span class="placeholder-flag">VALUES TBC</span>
-                            </label>
-                            <select class="form-control new-field" id="achievementDropdown" disabled>
-                                <option value="">-- Select Achievement --</option>
-                                <option>Not Started</option>
-                                <option>In Progress</option>
-                                <option>Achieved</option>
-                                <option>Partially Achieved</option>
-                                <option>Not Achieved</option>
-                                <option>Discontinued - Client Withdrew</option>
+                            <label>Goal</label>
+                            <select class="form-control" id="filteredGoalDropdown">
+                                <option value="">-- Select Category First --</option>
                             </select>
-                            <div class="field-hint">Recorded once per category, not per individual goal.</div>
+                            <div class="goal-count reduced" id="filteredGoalCount">Select a category to filter goals</div>
                         </div>
                     </div>
-
+                    
                     <div class="form-row">
                         <div class="form-group">
                             <label>Comments</label>
@@ -638,47 +375,14 @@
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M10 3L10 17M10 3L5 8M10 3L15 8" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                Category drives the goal list, the interventions and the achievement
+                Select category first, then see filtered goals
             </div>
         </div>
     </div>
-
+    
     <div class="instructions">
-        <h3>&#128072; Try It Out!</h3>
-        <p>Pick a Goal Category on the right. The goal list filters to that category, the
-        intervention checkboxes swap to that category's set, and Achievement unlocks.
-        Add more than one goal to see the flat list in action.</p>
-    </div>
-
-    <div class="changelog">
-        <h3>What changed since the last version</h3>
-        <ul>
-            <li><strong>Flat goal list per category.</strong> Per the 8/26 decision, goals are a
-                single list within a category &mdash; the primary-goal-with-sub-goals structure is gone.
-                A case manager can add several goals from one category and none of them outranks the others.</li>
-            <li><strong>Category-level interventions.</strong> A checkbox set that swaps with the
-                selected category, recorded once for the category rather than per goal.</li>
-            <li><strong>Achievement dropdown.</strong> Also set at the category level, disabled
-                until a category is chosen.</li>
-            <li><strong>Current panel annotated</strong> to show what is missing today: no category,
-                one goal per record, and no structured intervention or achievement capture.</li>
-        </ul>
-
-        <div class="out-of-scope">
-            <ul>
-                <li><strong>Not in this mockup:</strong> the combined progress note and service entry,
-                    document upload, trackable services with 30/60/90-day follow-ups, the manual early
-                    closeout button and the closeout tab. Those belong to the Notes &amp; Services page
-                    mockup, which is a separate deliverable.</li>
-            </ul>
-        </div>
-
-        <div class="confirm-note">
-            <strong>Needs confirmation from DFSS before this goes to dev:</strong> the intervention
-            lists below each category are sample values written to demonstrate the interaction &mdash;
-            the real list has not been supplied yet. The Achievement values are a first pass and should
-            be reconciled with the CSBG / STARS outcome values before they are built.
-        </div>
+        <h3>👆 Try It Out!</h3>
+        <p>Select a Goal Category on the right side to see how the Goal dropdown filters to show only relevant options.</p>
     </div>
 
     <script>
@@ -760,85 +464,6 @@
             ]
         };
 
-        // SAMPLE interventions per category - placeholder values pending the real
-        // list from DFSS. Structure is what matters here, not the wording.
-        const interventionsByCategory = {
-            housing: [
-                "Rental assistance application",
-                "Eviction prevention counseling",
-                "Landlord mediation",
-                "Housing search assistance",
-                "Referral to shelter / transitional housing",
-                "Homeownership counseling referral"
-            ],
-            employment: [
-                "Resume development",
-                "Job search assistance",
-                "Interview preparation",
-                "Employer referral",
-                "Work supports (transit, uniform, tools)"
-            ],
-            career: [
-                "Job readiness training enrollment",
-                "Vocational training referral",
-                "WIOA program referral",
-                "Entrepreneurship training enrollment",
-                "Certification exam support"
-            ],
-            education: [
-                "GED program enrollment",
-                "Adult education referral",
-                "Post-secondary application / FAFSA support",
-                "Tutoring referral"
-            ],
-            financial: [
-                "Financial literacy workshop",
-                "Budget development",
-                "Credit counseling referral",
-                "Tax preparation (VITA) referral",
-                "Benefits maximization review"
-            ],
-            food: [
-                "SNAP application assistance",
-                "Food pantry referral",
-                "Grocery gift card issuance",
-                "Nutrition education referral"
-            ],
-            health: [
-                "Health coverage enrollment (Medicaid / ACA)",
-                "Primary care referral",
-                "Behavioral health screening",
-                "Mental health services referral"
-            ],
-            substance: [
-                "Substance use screening",
-                "Treatment program referral",
-                "Recovery support group referral",
-                "Relapse prevention planning"
-            ],
-            parenting: [
-                "Parenting class enrollment",
-                "Child development education",
-                "Childcare assistance referral",
-                "Family counseling referral"
-            ],
-            support: [
-                "Support group referral",
-                "Mentoring program referral",
-                "Peer navigator assignment",
-                "Family / community connection planning"
-            ],
-            general: [
-                "Case management",
-                "Public benefits screening",
-                "Referral to partner agency",
-                "Follow-up contact"
-            ]
-        };
-
-        // Goals the case manager has added for the selected category
-        let selectedGoals = [];
-
         // Get all goals as flat array
         function getAllGoals() {
             let allGoals = [];
@@ -852,81 +477,15 @@
         function populateAllGoals() {
             const dropdown = document.getElementById('allGoalsDropdown');
             const allGoals = getAllGoals();
-
+            
             allGoals.forEach(goal => {
                 const option = document.createElement('option');
                 option.value = goal;
                 option.textContent = goal;
                 dropdown.appendChild(option);
             });
-
+            
             document.getElementById('allGoalsCount').textContent = `${allGoals.length} goals in one list`;
-        }
-
-        // Render the flat list of goals added for this category
-        function renderSelectedGoals() {
-            const list = document.getElementById('selectedGoals');
-            list.innerHTML = '';
-
-            if (selectedGoals.length === 0) {
-                const empty = document.createElement('div');
-                empty.className = 'empty';
-                empty.textContent = 'No goals added yet.';
-                list.appendChild(empty);
-                return;
-            }
-
-            selectedGoals.forEach((goal, index) => {
-                const chip = document.createElement('div');
-                chip.className = 'goal-chip';
-
-                const text = document.createElement('span');
-                text.textContent = goal;
-
-                const remove = document.createElement('button');
-                remove.className = 'remove';
-                remove.type = 'button';
-                remove.textContent = '×';
-                remove.title = 'Remove goal';
-                remove.addEventListener('click', function() {
-                    selectedGoals.splice(index, 1);
-                    renderSelectedGoals();
-                });
-
-                chip.appendChild(text);
-                chip.appendChild(remove);
-                list.appendChild(chip);
-            });
-        }
-
-        // Render the intervention checkboxes for the selected category
-        function renderInterventions(category) {
-            const box = document.getElementById('interventionBox');
-            box.innerHTML = '';
-
-            if (!category) {
-                box.className = 'intervention-box locked';
-                const empty = document.createElement('div');
-                empty.className = 'empty';
-                empty.textContent = 'Select a category to see its interventions.';
-                box.appendChild(empty);
-                return;
-            }
-
-            box.className = 'intervention-box';
-            interventionsByCategory[category].forEach(intervention => {
-                const label = document.createElement('label');
-                const box2 = document.createElement('input');
-                box2.type = 'checkbox';
-                box2.value = intervention;
-
-                const text = document.createElement('span');
-                text.textContent = intervention;
-
-                label.appendChild(box2);
-                label.appendChild(text);
-                box.appendChild(label);
-            });
         }
 
         // Handle category selection
@@ -934,75 +493,56 @@
             const categoryDropdown = document.getElementById('categoryDropdown');
             const goalDropdown = document.getElementById('filteredGoalDropdown');
             const countDisplay = document.getElementById('filteredGoalCount');
-            const addBtn = document.getElementById('addGoalBtn');
-            const achievement = document.getElementById('achievementDropdown');
-
+            
             const selectedCategory = categoryDropdown.value;
-
-            // Changing category starts a fresh goal list for that category
-            selectedGoals = [];
-            renderSelectedGoals();
-            renderInterventions(selectedCategory);
-
+            
             // Clear existing options
             goalDropdown.innerHTML = '';
-
+            
             if (selectedCategory === '') {
-                const defaultOption = document.createElement('option');
-                defaultOption.value = '';
-                defaultOption.textContent = '-- Select Category First --';
-                goalDropdown.appendChild(defaultOption);
-
-                countDisplay.textContent = 'Select a category to filter goals';
-                countDisplay.className = 'goal-count reduced';
-
-                addBtn.disabled = true;
-                achievement.disabled = true;
-                achievement.value = '';
-            } else {
-                const goals = goalsByCategory[selectedCategory];
-
+                // Show all goals if no category selected
+                const allGoals = getAllGoals();
                 const defaultOption = document.createElement('option');
                 defaultOption.value = '';
                 defaultOption.textContent = '-- Select Goal --';
                 goalDropdown.appendChild(defaultOption);
-
+                
+                allGoals.forEach(goal => {
+                    const option = document.createElement('option');
+                    option.value = goal;
+                    option.textContent = goal;
+                    goalDropdown.appendChild(option);
+                });
+                
+                countDisplay.textContent = `${allGoals.length} goals (no filter applied)`;
+                countDisplay.className = 'goal-count';
+            } else {
+                // Show filtered goals
+                const goals = goalsByCategory[selectedCategory];
+                
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Select Goal --';
+                goalDropdown.appendChild(defaultOption);
+                
                 goals.forEach(goal => {
                     const option = document.createElement('option');
                     option.value = goal;
                     option.textContent = goal;
                     goalDropdown.appendChild(option);
                 });
-
+                
                 countDisplay.textContent = `Filtered to ${goals.length} relevant goals ✓`;
                 countDisplay.className = 'goal-count reduced';
-
-                addBtn.disabled = false;
-                achievement.disabled = false;
             }
-        }
-
-        // Add the selected goal to the flat list for this category
-        function handleAddGoal() {
-            const goalDropdown = document.getElementById('filteredGoalDropdown');
-            const goal = goalDropdown.value;
-
-            if (!goal || selectedGoals.indexOf(goal) !== -1) {
-                return;
-            }
-
-            selectedGoals.push(goal);
-            goalDropdown.value = '';
-            renderSelectedGoals();
         }
 
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             populateAllGoals();
-
+            
             document.getElementById('categoryDropdown').addEventListener('change', handleCategoryChange);
-            document.getElementById('addGoalBtn').addEventListener('click', handleAddGoal);
-
+            
             // Initialize with empty state
             handleCategoryChange();
         });
